@@ -70,7 +70,7 @@
     </section>
 
 
-    
+
     
     <section id="espacios" class="min-h-[50vh] px-10 py-8" >
     <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2"> 
@@ -117,46 +117,65 @@
 
 
 
-    <section id="preguntas" class="preguntas-boletin" aria-labelledby="preguntas-titulo">
-      <div class="preguntas-frecuentes">
-        <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+    <section id="preguntas" class="min-h-[50vh] px-10 py-8">
+      <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
+        <div class="preguntas-frecuentes">
+          <h2 id="preguntas-titulo" class="mb-8 text-4xl font-bold text-white">Preguntas frecuentes</h2>
 
-        <details>
-          <summary>¿Puedo visitar antes de pagar?</summary>
-          <p>Sí, puedes agendar una visita guiada sin costo para conocer nuestras sedes.</p>
-        </details>
+          <section class="border-t border-b border-slate-800 py-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-white font-medium">¿Puedo visitar antes de pagar?</h3>
+              <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
+            </div>
+            <p class="hidden mt-3 text-sm text-[#94A3B8]">Sí, puedes agendar una visita guiada sin costo para conocer nuestras sedes.</p>
+          </section>
 
-        <details>
-          <summary>¿Qué incluye la membresía?</summary>
-          <p>Incluye internet de fibra óptica, café de origen, acceso a zonas comunes y comunidad.</p>
-        </details>
+          <section class="border-b border-slate-800 py-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-white font-medium">¿Qué incluye la membresía?</h3>
+              <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
+            </div>
+            <p class="hidden mt-3 text-sm text-[#94A3B8]">Incluye internet de fibra óptica, café de origen, acceso a zonas comunes y comunidad.</p>
+          </section>
 
-        <details>
-          <summary>¿Puedo cambiar de plan?</summary>
-          <p>Sí, puedes cambiar o ajustar tu plan según las necesidades de tu equipo.</p>
-        </details>
+          <section class="border-b border-slate-800 py-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-white font-medium">¿Puedo cambiar de plan?</h3>
+              <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
+            </div>
+            <p class="hidden mt-3 text-sm text-[#94A3B8]">Sí, puedes cambiar o ajustar tu plan según las necesidades de tu equipo.</p>
+          </section>
+        </div>
+
+        <section class="boletin">
+          <h2 id="boletin-titulo" class="mb-3 text-2xl font-bold text-white">¿Quieres conocer Altura?</h2>
+          <p class="mb-6 text-sm text-[#94A3B8]">
+            Suscríbete a nuestro boletín y recibe eventos, promociones y novedades
+            de la comunidad.
+          </p>
+
+          <div class="flex items-center gap-3">
+            <input
+              type="email"
+              id="boletin-email"
+              name="email"
+              placeholder="tucorreo@ejemplo.com"
+              class="w-72 rounded-full border border-slate-700 bg-[#0F1720] px-5 py-3 text-sm text-white"
+              required
+            >
+            <button type="submit" class="rounded-full bg-[#FFB347] px-6 py-3 text-sm font-bold text-[#0F1720]">
+              Suscribirme
+            </button>
+          </div>
+        </section>
       </div>
-
-      <aside class="boletin" aria-labelledby="boletin-titulo">
-        <h2 id="boletin-titulo">¿Quieres conocer Altura?</h2>
-        <p>
-          Suscríbete a nuestro boletín y recibe eventos, promociones y novedades
-          de la comunidad.
-        </p>
-
-        <form action="#" method="post">
-          <label for="boletin-email">Correo electrónico</label>
-          <input
-            type="email"
-            id="boletin-email"
-            name="email"
-            placeholder="tucorreo@ejemplo.com"
-            required
-          >
-          <button type="submit">Suscribirme</button>
-        </form>
-      </aside>
     </section>
+
+
+
+
+
+    
 
     <section id="opiniones" class="opiniones" aria-labelledby="opiniones-titulo">
       <span class="etiqueta">OPINIONES</span>
@@ -205,6 +224,10 @@
         </article>
       </div>
     </section>
+
+
+
+    
 
     <section id="precios" class="precios" aria-labelledby="precios-titulo">
       <span class="etiqueta">PRECIOS</span>
