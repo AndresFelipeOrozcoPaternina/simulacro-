@@ -1,3 +1,45 @@
 @import "tailwindcss";
 
-
+/* Tokens de la referencia, usando la versión actual de Tailwind del proyecto. */
+@theme {
+  --radius-card: 20px;
+  --color-bg: #0F1720;
+  --color-surface: #1A2535;
+  --color-footer: #131D2A;
+  --color-accent: #FFB347;
+  --color-muted: #94A3B8;
+  --color-error: #FF6B6B;
+}
+@layer base {
+  html { @apply scroll-smooth motion-reduce:scroll-auto; }
+  body { @apply text-white; }
+  a, button, label, input { @apply transition-colors; }
+  a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { @apply outline-2 outline-offset-4 outline-accent; }
+  a:hover { @apply text-accent; }
+  button { @apply cursor-pointer text-bg hover:bg-amber-300 active:scale-95; }
+  input:user-invalid { @apply border-error; }
+}
+@layer components {
+  .hero:has(input:user-invalid) .email-error { @apply block; }
+  .espacio-card { @apply rounded-card py-5; }
+  .espacio-card h3 { @apply font-semibold text-white; }
+  .espacio-card p { @apply mt-1 text-sm leading-relaxed text-muted; }
+  .opinion-card header { @apply mb-4 flex items-center gap-3; }
+  .avatar { @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-bg; }
+  .opinion-card:hover .avatar, .opinion-card:focus-within .avatar { @apply bg-bg text-accent; }
+  .opinion-card h3 { @apply text-sm font-bold; }
+  .opinion-card header p { @apply mt-1 text-xs opacity-75; }
+  .opinion-card blockquote { @apply text-sm leading-relaxed; }
+  .precios > .etiqueta { @apply table mx-auto; }
+  .plan-card { @apply flex flex-col transition-colors hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg; }
+  .plan-card h3 { @apply font-bold; }
+  .plan-card header { @apply flex flex-wrap items-center gap-3; }
+  .badge { @apply rounded-full bg-bg px-3 py-1 text-xs text-accent; }
+  .precio { @apply my-5 flex flex-wrap items-baseline gap-2; }
+  .precio strong { @apply text-[clamp(1.5rem,2.5vw,2rem)]; }
+  .precio span { @apply text-xs opacity-75; }
+  .plan-card ul { @apply mb-6 space-y-3 text-sm; }
+  .plan-card li::before { content: "✓ "; }
+  .plan-card > a { @apply mt-auto flex min-h-11 items-center justify-center rounded-full border border-accent px-4 py-3 text-sm font-semibold text-accent hover:bg-accent hover:text-bg active:scale-95; }
+  .plan-card:hover > a, .plan-card:focus-within > a { @apply border-bg bg-bg text-accent hover:bg-surface; }
+}

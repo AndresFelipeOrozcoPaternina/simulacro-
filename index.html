@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Altura Cowork</title>
+  <meta name="description" content="Escritorios, oficinas y salas de reunión en Medellín. Reserva tu visita a Altura Cowork.">
   <link href="./src/output.css" rel="stylesheet">
 </head>
-<body class="bg-[#0F1720]">
-  <header id="inicio" class="flex gap-3 justify-between px-30 py-5">
+<body class="bg-bg">
+  <header id="inicio" class="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 md:px-10 lg:px-12">
 
     <a href="#inicio" >
-      <strong class="text-white font-bold text-xl">Altura</strong> <span class="text-[#FFB347] text-xs">Cowork</span>
+      <strong class="text-white font-bold text-xl">Altura</strong> <span class="text-accent text-xs">Cowork</span>
     </a>
 
-    <nav class="flex gap-7">
+    <nav aria-label="Navegación principal" class="hidden gap-7 lg:flex">
         <a href="#inicio" class="flex gap-3 items-center text-white">Inicio</a>
         <a href="#nosotros" class="flex gap-3 items-center text-white">Nosotros</a>
         <a href="#espacios" class="flex gap-3 items-center text-white">Espacios</a>
@@ -21,48 +22,61 @@
         <a href="#opiniones" class="flex gap-3 items-center text-white">Opiniones</a>
         <a href="#precios" class="flex gap-3 items-center text-white">Precios</a>
     </nav>
+    <div class="w-full lg:hidden">
+      <input type="checkbox" id="menu-toggle" class="peer sr-only" aria-label="Abrir o cerrar menú" aria-controls="menu-mobile">
+      <label for="menu-toggle" class="absolute right-5 top-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-accent/50 px-4 text-sm text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"><span aria-hidden="true">☰</span> Menú</label>
+    <nav id="menu-mobile" aria-label="Navegación móvil" class="hidden flex-col gap-1 pt-4 peer-checked:flex">
+        <a href="#inicio" class="flex min-h-11 items-center text-muted">Inicio</a>
+        <a href="#nosotros" class="flex min-h-11 items-center text-muted">Nosotros</a>
+        <a href="#espacios" class="flex min-h-11 items-center text-muted">Espacios</a>
+        <a href="#preguntas" class="flex min-h-11 items-center text-muted">Preguntas</a>
+        <a href="#opiniones" class="flex min-h-11 items-center text-muted">Opiniones</a>
+        <a href="#precios" class="flex min-h-11 items-center text-muted">Precios</a>
+    </nav>
+    </div>
   </header>
 
   <main>
-    <section class=" min-h-[45vh] flex flex-col items-center justify-center" >
+    <section id="hero" aria-labelledby="hero-titulo" class="hero min-h-[45vh] flex flex-col items-center justify-center px-5 py-16 lg:py-24">
       <h1 id="hero-titulo" class="flex flex-col">
-        <span class="text-center text-5xl font-bold p-3 text-[#FFB347] font-poppins">Espacios que impulsan</span>
-        <span class="text-center text-5xl font-bold text-amber-50 font-poppins mb-6">tu forma de trabajar</span>
+        <span class="text-center text-[clamp(1.75rem,4.5vw,3rem)] font-bold p-3 text-accent">Espacios que impulsan</span>
+        <span class="text-center text-[clamp(1.75rem,4.5vw,3rem)] font-bold text-amber-50 mb-6">tu forma de trabajar</span>
       </h1>
-      <p class=" mb-5 text-center text-[#94A3B8]">
-        Escritorios, oficinas y salas listas para que tu equipo se concentre, se <br/>
+      <p class=" mb-5 text-center text-muted">
+        Escritorios, oficinas y salas listas para que tu equipo se concentre, se <br class="hidden md:block"/>
         reúna y crezca sin preocuparse por nada más.
       </p>
-      <div class="flex flex-row gap-7">
-        <label for="hero-email"></label>
-        <input type="email" id="hero-email" name="email" placeholder="tucorreo@ejemplo.com" class="bg-[#1A2535] rounded-xl p-1 text-[#94A3B8] "required>
-        <button type="submit" class="bg-[#FFB347] p-2 rounded-xl">Reservar visita</button>
-      </div>
+      <form action="#hero" class="flex w-full max-w-lg flex-col gap-3 md:flex-row">
+        <label for="hero-email" class="sr-only">Correo electrónico para reservar una visita</label>
+        <input type="email" id="hero-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" aria-describedby="hero-error" class="min-h-11 min-w-0 flex-1 rounded-full border border-slate-700 bg-surface px-5 text-white" required>
+        <button type="submit" class="min-h-11 rounded-full bg-accent px-6 py-3 font-semibold">Reservar visita</button>
+      </form>
+      <p id="hero-error" class="email-error mt-3 hidden text-sm text-error">Escribe un correo electrónico válido.</p>
     </section>
 
 
 
 
 
-    <section id="nosotros" class=" min-h-[50vh] px-10 py-8 " >
+    <section id="nosotros" class=" min-h-[50vh] px-5 py-12 md:px-10 lg:py-16 " >
      
     <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">     
       <div class="nosotros-contenido">
-        <span class="text-xs px-4 py-1 bg-[#FFB347]/50 gap-7 rounded-2xl text-[#FFB347] font-bold ">NOSOTROS</span>
-        <h2 id="nosotros-titulo" class="py-5 text-4xl text-white font-bold">Un lugar pensado para <br/> concentrarte y conectar</h2>
-        <p class="text-[#94A3B8] ">
+        <span class="text-xs px-4 py-1 bg-accent/15 gap-7 rounded-2xl text-accent font-bold ">NOSOTROS</span>
+        <h2 id="nosotros-titulo" class="py-5 text-[clamp(1.5rem,3vw,2.25rem)] text-white font-bold">Un lugar pensado para <br class="hidden md:block"/> concentrarte y conectar</h2>
+        <p class="text-muted ">
           Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de 
           fibra, café de origen y comunidad. Llegas con tu portátil y nosotros nos
           encargamos del resto.
         </p>
 
-        <a href="#espacios" class=" mt-7 text-center inline-block bg-[#FFB347] rounded-2xl px-3 py-2 font-bold">Ver espacios →</a>
+        <a href="#espacios" class=" mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2 font-bold text-bg hover:bg-amber-300 hover:text-bg">Ver espacios →</a>
       </div>
 
       
         <img
           src="./src/image/coworking-04.svg"
-          alt="Ilustración de personas trabajando con portátiles en un espacio de coworking"
+          alt="Ilustración de personas trabajando con portátiles en un espacio de coworking" width="600" height="400" loading="lazy" class="w-full rounded-card"
         >
     </div>    
 
@@ -72,20 +86,20 @@
 
 
     
-    <section id="espacios" class="min-h-[50vh] px-10 py-8" >
+    <section id="espacios" class="min-h-[50vh] px-5 py-12 md:px-10 lg:py-16" >
     <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2"> 
         <div class="espacios">
-            <span class="text-xs px-4 py-1 bg-[#FFB347]/50 gap-7 rounded-2xl text-[#FFB347] font-bold">ESPACIOS</span>
-             <h2 id="espacios-titulo" class="py-5 text-4xl text-white font-bold">Planes para cada etapa de tu equipo</h2>
-             <p class="text-[#94A3B8] ">
+            <span class="text-xs px-4 py-1 bg-accent/15 gap-7 rounded-2xl text-accent font-bold">ESPACIOS</span>
+             <h2 id="espacios-titulo" class="py-5 text-[clamp(1.5rem,3vw,2.25rem)] text-white font-bold">Planes para cada etapa de tu equipo</h2>
+             <p class="text-muted ">
                 Freelancers, startups y equipos remotos ya trabajan con nosotros
                  todos los días.</p>
         </div>
 
          <div class="flex flex-col ">
-            <article class="espacio-card bg-[#1A2535] mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
+            <article class="espacio-card bg-surface mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
 
-                <img src="./src/image/computador.svg" alt="imagen-escritorio" class="size-8 p-2 bg-[#FFB347] rounded-full">
+                <img src="./src/image/computador.svg" alt="imagen-escritorio" class="size-11 shrink-0 p-3 bg-accent rounded-full">
 
                 <div>
                     <h3>Escritorio flexible</h3>
@@ -93,16 +107,16 @@
                  </div>
             </article>
 
-            <article class="espacio-card bg-[#1A2535] mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
-                <img src="./src/image/llave.svg" alt="imagen-espacio-cerrado" class="size-8 p-2 bg-[#FFB347] rounded-full">
+            <article class="espacio-card bg-surface mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
+                <img src="./src/image/llave.svg" alt="imagen-espacio-cerrado" class="size-11 shrink-0 p-3 bg-accent rounded-full">
                 <div>
                     <h3>Oficina privada</h3>
                     <p>Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
                 </div>    
              </article>
 
-            <article class="espacio-card bg-[#1A2535] mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
-                <img src="./src/image/persona.svg" alt="imagen-sala-reuniones"  class="size-8 p-2 bg-[#FFB347] rounded-full">
+            <article class="espacio-card bg-surface mb-2 rounded-3xl px-4 py-2 gap-7 flex items-center">
+                <img src="./src/image/persona.svg" alt="imagen-sala-reuniones"  class="size-11 shrink-0 p-3 bg-accent rounded-full">
                 <div>
                     <h3>Salas de reunión</h3>
                     <p>Resérvalas por horas, con pantalla y videollamada listas.</p>
@@ -117,47 +131,52 @@
 
 
 
-    <section id="preguntas" class="min-h-[50vh] px-10 py-8">
+    <section id="preguntas" class="min-h-[50vh] px-5 py-12 md:px-10 lg:py-16">
       <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
         <div class="preguntas-frecuentes">
-          <h2 id="preguntas-titulo" class="mb-8 text-4xl font-bold text-white">Preguntas frecuentes</h2>
+          <h2 id="preguntas-titulo" class="mb-8 text-[clamp(1.5rem,3vw,2.25rem)] font-bold text-white">Preguntas frecuentes</h2>
 
-          <section class="flex items-center justify-between border-t border-b border-slate-800 py-5">
-            <h3 class="text-white font-medium">¿Puedo visitar antes de pagar?</h3>
-            <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
-          </section>
+          <div class="border-b border-slate-800 py-3 first-of-type:border-t">
+            <input type="checkbox" id="pregunta-1" class="peer sr-only" aria-label="Mostrar respuesta 1" aria-controls="pregunta-1-respuesta">
+            <label for="pregunta-1" class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-white hover:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent peer-checked:[&>span]:rotate-45">¿Puedo visitar antes de pagar?<span aria-hidden="true" class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-bg">+</span></label>
+            <p id="pregunta-1-respuesta" class="hidden peer-checked:block pt-3 text-sm leading-relaxed text-muted">Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
+          </div>
 
-          <section class="flex items-center justify-between border-b border-slate-800 py-5">
-            <h3 class="text-white font-medium">¿Qué incluye la membresía?</h3>
-            <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
-          </section>
+          <div class="border-b border-slate-800 py-3 first-of-type:border-t">
+            <input type="checkbox" id="pregunta-2" class="peer sr-only" aria-label="Mostrar respuesta 2" aria-controls="pregunta-2-respuesta">
+            <label for="pregunta-2" class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-white hover:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent peer-checked:[&>span]:rotate-45">¿Qué incluye la membresía?<span aria-hidden="true" class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-bg">+</span></label>
+            <p id="pregunta-2-respuesta" class="hidden peer-checked:block pt-3 text-sm leading-relaxed text-muted">Internet, café, impresión básica, lockers y acceso a eventos de la comunidad.</p>
+          </div>
 
-          <section class="flex items-center justify-between border-b border-slate-800 py-5">
-            <h3 class="text-white font-medium">¿Puedo cambiar de plan?</h3>
-            <span class="flex size-7 items-center justify-center rounded-full bg-[#FFB347] text-sm font-bold text-[#0F1720]">+</span>
-          </section>
+          <div class="border-b border-slate-800 py-3 first-of-type:border-t">
+            <input type="checkbox" id="pregunta-3" class="peer sr-only" aria-label="Mostrar respuesta 3" aria-controls="pregunta-3-respuesta">
+            <label for="pregunta-3" class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-white hover:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent peer-checked:[&>span]:rotate-45">¿Puedo cambiar de plan?<span aria-hidden="true" class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-bg">+</span></label>
+            <p id="pregunta-3-respuesta" class="hidden peer-checked:block pt-3 text-sm leading-relaxed text-muted">Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
+          </div>
         </div>
 
         <section class="boletin">
           <h2 id="boletin-titulo" class="mb-3 text-2xl font-bold text-white">¿Quieres conocer Altura?</h2>
-          <p class="mb-6 text-sm text-[#94A3B8]">
+          <p class="mb-6 text-sm text-muted">
             Suscríbete a nuestro boletín y recibe eventos, promociones y novedades
             de la comunidad.
           </p>
 
-          <div class="flex items-center gap-3">
+          <form action="#preguntas" class="flex flex-col gap-3 md:flex-row md:flex-wrap">
+            <label for="boletin-email" class="sr-only">Correo electrónico para el boletín</label>
             <input
               type="email"
               id="boletin-email"
               name="email"
               placeholder="tucorreo@ejemplo.com"
-              class="w-72 rounded-full border border-slate-700 bg-[#0F1720] px-5 py-3 text-sm text-white"
+              autocomplete="email" aria-describedby="boletin-error" class="peer min-h-11 w-full min-w-0 md:w-48 md:flex-1 rounded-full border border-slate-700 bg-bg px-5 py-3 text-sm text-white"
               required
             >
-            <button type="submit" class="rounded-full bg-[#FFB347] px-6 py-3 text-sm font-bold text-[#0F1720]">
+            <button type="submit" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-bg">
               Suscribirme
             </button>
-          </div>
+            <p id="boletin-error" class="hidden w-full text-sm text-error peer-user-invalid:block">Escribe un correo electrónico válido.</p>
+          </form>
         </section>
       </div>
     </section>
@@ -168,12 +187,12 @@
 
     
 
-    <section id="opiniones" class="opiniones" aria-labelledby="opiniones-titulo">
-      <span class="etiqueta">OPINIONES</span>
-      <h2 id="opiniones-titulo">Lo que dice nuestra comunidad</h2>
+    <section id="opiniones" class="opiniones mx-auto max-w-7xl px-5 py-12 md:px-10 lg:py-16" aria-labelledby="opiniones-titulo">
+      <span class="etiqueta inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent">OPINIONES</span>
+      <h2 id="opiniones-titulo" class="mb-7 mt-4 text-[clamp(1.5rem,3vw,2.25rem)] font-bold">Lo que dice nuestra comunidad</h2>
 
-      <div class="opiniones-lista">
-        <article class="opinion-card">
+      <div class="opiniones-lista flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 motion-reduce:scroll-auto lg:grid lg:grid-cols-3" tabindex="0" aria-label="Opiniones de la comunidad">
+        <article id="testimonial-1" class="opinion-card w-[88%] shrink-0 snap-start scroll-mt-5 rounded-card bg-surface p-5 transition-colors hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg lg:w-auto">
           <header>
             <span class="avatar" aria-hidden="true">LM</span>
             <div>
@@ -187,7 +206,7 @@
           </blockquote>
         </article>
 
-        <article class="opinion-card">
+        <article id="testimonial-2" class="opinion-card w-[88%] shrink-0 snap-start scroll-mt-5 rounded-card bg-surface p-5 transition-colors hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg lg:w-auto">
           <header>
             <span class="avatar" aria-hidden="true">AC</span>
             <div>
@@ -201,7 +220,7 @@
           </blockquote>
         </article>
 
-        <article class="opinion-card">
+        <article id="testimonial-3" class="opinion-card w-[88%] shrink-0 snap-start scroll-mt-5 rounded-card bg-surface p-5 transition-colors hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg lg:w-auto">
           <header>
             <span class="avatar" aria-hidden="true">SR</span>
             <div>
@@ -214,18 +233,23 @@
           </blockquote>
         </article>
       </div>
+      <nav aria-label="Indicadores del carrusel" class="mt-4 flex justify-center gap-3 lg:hidden">
+        <a href="#testimonial-1" aria-label="Ver opinión 1" class="flex size-11 items-center justify-center rounded-full bg-surface text-white">1</a>
+        <a href="#testimonial-2" aria-label="Ver opinión 2" class="flex size-11 items-center justify-center rounded-full bg-surface text-white">2</a>
+        <a href="#testimonial-3" aria-label="Ver opinión 3" class="flex size-11 items-center justify-center rounded-full bg-surface text-white">3</a>
+      </nav>
     </section>
 
 
 
 
 
-    <section id="precios" class="precios" aria-labelledby="precios-titulo">
-      <span class="etiqueta">PRECIOS</span>
-      <h2 id="precios-titulo">Elige el plan que se ajusta a ti</h2>
+    <section id="precios" class="precios mx-auto max-w-7xl px-5 py-12 md:px-10 lg:py-16" aria-labelledby="precios-titulo">
+      <span class="etiqueta table mx-auto rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent">PRECIOS</span>
+      <h2 id="precios-titulo" class="mb-8 mt-4 text-center text-[clamp(1.5rem,3vw,2.25rem)] font-bold">Elige el plan que se ajusta a ti</h2>
 
-      <div class="precios-lista">
-        <article class="plan-card">
+      <div class="precios-lista grid gap-6 lg:grid-cols-3">
+        <article class="plan-card hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg rounded-card bg-surface p-6">
           <h3>Flexible</h3>
           <p class="precio"><strong>$350.000</strong> <span>COP / mes</span></p>
           <ul>
@@ -233,10 +257,10 @@
             <li>Internet y café incluidos</li>
             <li>Acceso a las 3 sedes</li>
           </ul>
-          <a href="#inicio">Quiero este plan</a>
+          <a href="#preguntas">Quiero este plan</a>
         </article>
 
-        <article class="plan-card destacado">
+        <article class="plan-card hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg destacado rounded-card bg-surface p-6">
           <header>
             <h3>Equipo</h3>
             <span class="badge">Más elegido</span>
@@ -247,10 +271,10 @@
             <li>10 horas de sala de reunión</li>
             <li>Dirección comercial</li>
           </ul>
-          <a href="#inicio">Quiero este plan</a>
+          <a href="#preguntas">Quiero este plan</a>
         </article>
 
-        <article class="plan-card">
+        <article class="plan-card hover:bg-accent hover:text-bg focus-within:bg-accent focus-within:text-bg rounded-card bg-surface p-6">
           <h3>Empresa</h3>
           <p class="precio"><strong>$2.500.000</strong> <span>COP / mes</span></p>
           <ul>
@@ -258,17 +282,17 @@
             <li>Salas de reunión ilimitadas</li>
             <li>Soporte prioritario</li>
           </ul>
-          <a href="#inicio">Quiero este plan</a>
+          <a href="#preguntas">Quiero este plan</a>
         </article>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2025 Altura Cowork. Todos los derechos reservados.</p>
+  <footer class="mt-8 flex flex-col items-center justify-between gap-5 bg-footer px-5 py-7 text-center text-xs text-muted md:flex-row md:px-10">
+    <p>© 2026 Altura Cowork. Todos los derechos reservados.</p>
 
     <nav aria-label="Navegación del pie de página">
-      <ul>
+      <ul class="flex flex-wrap justify-center gap-5">
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#espacios">Espacios</a></li>
         <li><a href="#opiniones">Opiniones</a></li>
